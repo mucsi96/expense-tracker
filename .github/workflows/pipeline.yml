@@ -22,14 +22,14 @@ jobs:
       group: ${{ github.workflow }}-build-server-image-${{ github.ref }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
       # The Spring profile is resolved during AOT processing and baked into the
       # native executable, so the e2e image is built with the test profile and
       # the published image (see publish-server) with the prod profile.
       - name: Build server image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: server
           build-args: SPRING_PROFILE=test
@@ -38,7 +38,7 @@ jobs:
           cache-from: type=gha,scope=server-test
           cache-to: type=gha,mode=max,scope=server-test
       - name: Upload server image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: server-image
           path: /tmp/server-image.tar
@@ -51,7 +51,7 @@ jobs:
       group: ${{ github.workflow }}-build-client-${{ github.ref }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: 26
@@ -66,7 +66,7 @@ jobs:
           npm test
           npm run build
       - name: Upload static client
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: client-static
           path: client/dist
@@ -79,11 +79,11 @@ jobs:
       group: ${{ github.workflow }}-build-mock-exchange-rate-image-${{ github.ref }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
       - name: Build mock exchange rate image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: mock_exchange_rate_server
           tags: localhost/expense-tracker-mock-exchange-rate:test
@@ -91,7 +91,7 @@ jobs:
           cache-from: type=gha,scope=mock-exchange-rate
           cache-to: type=gha,mode=max,scope=mock-exchange-rate
       - name: Upload mock exchange rate image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mock-exchange-rate-image
           path: /tmp/mock-exchange-rate-image.tar
@@ -106,7 +106,7 @@ jobs:
     needs:
       [build-server-image, build-client, build-mock-exchange-rate-image]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: 26
@@ -134,7 +134,7 @@ jobs:
       # which this job has no use for and which failed the whole step when one
       # of them would not download.
       - name: Download images
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: "*-image"
           path: /tmp
@@ -144,7 +144,7 @@ jobs:
           podman load -i /tmp/server-image.tar
           podman load -i /tmp/mock-exchange-rate-image.tar
       - name: Download tested static client
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: client-static
           path: client/dist
@@ -163,7 +163,7 @@ jobs:
         working-directory: test
         run: npx playwright test
       - name: Upload test artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: test-results
@@ -191,7 +191,7 @@ jobs:
     outputs:
       version: ${{ steps.get_next_version.outputs.version }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -204,11 +204,11 @@ jobs:
 
       - name: Set up Docker Buildx
         if: steps.get_next_version.outputs.hasNextVersion == 'true'
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Login to GHCR
         if: steps.get_next_version.outputs.hasNextVersion == 'true'
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -218,7 +218,7 @@ jobs:
       # executable that cannot start never reaches GHCR.
       - name: Build server image
         if: steps.get_next_version.outputs.hasNextVersion == 'true'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: server
           load: true
@@ -268,7 +268,7 @@ jobs:
     outputs:
       version: ${{ steps.get_next_version.outputs.version }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -280,7 +280,7 @@ jobs:
           src: client
 
       - name: Download tested static client
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: client-static
           path: /tmp/client-static
@@ -308,12 +308,12 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: 26
       - name: Download tested static client
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: client-static
           path: client-static
@@ -337,7 +337,7 @@ jobs:
           echo "account=$account" >> "$GITHUB_OUTPUT"
 
       - name: Publish client assets then document
-        uses: azure/cli@v2
+        uses: azure/cli@v3
         env:
           STORAGE_ACCOUNT: ${{ steps.client.outputs.account }}
         with:
