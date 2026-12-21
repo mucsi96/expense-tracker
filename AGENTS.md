@@ -457,6 +457,6 @@ before index HTML. Downtime is intentional; no production client container is bu
 - Only POST `/api/bank-notifications` bypasses gateway session checks; its token
   filter remains mandatory and its chain is CSRF-exempt.
 - Faro's app name and same-origin `/_telemetry/collect` are compiled into the bundle.
-- p07 owns auth/storage prerequisites. Deploy uses spring-app 37.0.0 and
+- p07 owns auth/storage prerequisites. Deploy uses spring-app 38.0.0 and
   static-client-app 5.0.0 with reset values. See `docs/static-hosting.md`.
 - Test fixtures supply gateway identity while the real API validates JWT/CSRF.

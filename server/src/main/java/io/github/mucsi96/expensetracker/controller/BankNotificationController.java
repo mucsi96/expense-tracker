@@ -31,7 +31,7 @@ public class BankNotificationController {
 
   private final BankNotificationService bankNotificationService;
 
-  @PostMapping("/bank-notifications")
+  @PostMapping("/api/bank-notifications")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void receive(@Valid @RequestBody BankNotificationRequest request) {
     bankNotificationService.store(request);

@@ -39,7 +39,7 @@ public class SecurityConfiguration {
             throw new IllegalStateException("bank-notification-token must not be blank");
         }
 
-        http.securityMatcher("/bank-notifications")
+        http.securityMatcher("/api/bank-notifications")
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(new BankNotificationTokenFilter(bankNotificationToken), AuthorizationFilter.class)

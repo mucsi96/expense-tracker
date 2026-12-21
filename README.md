@@ -76,7 +76,6 @@ avoid clashes with other local projects (skeleton-app uses xx50–xx59).
 | 8064 | Spring Boot server   | Test pod (internal, behind Traefik) |
 | 8160 | Traefik (web)        | Test pod                            |
 | 8161 | Traefik (admin)      | Test pod                            |
-| 8162 | Spring Actuator      | Local dev & test                    |
 
 ## Development Environment
 
