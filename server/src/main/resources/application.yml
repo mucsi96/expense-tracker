@@ -34,11 +34,7 @@ spring:
           audiences: ${api-client-id:}
 server:
   forward-headers-strategy: framework
-  servlet:
-    context-path: /api
 management:
-  server:
-    port: ${SPRING_ACTUATOR_PORT}
   endpoints:
     web:
       exposure:
