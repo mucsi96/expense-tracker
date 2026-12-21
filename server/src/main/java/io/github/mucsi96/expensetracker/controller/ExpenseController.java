@@ -20,19 +20,19 @@ import lombok.RequiredArgsConstructor;
 public class ExpenseController {
   private final ExpenseService expenseService;
 
-  @GetMapping("/expenses")
+  @GetMapping("/api/expenses")
   @PreAuthorize("hasAuthority('APPROLE_readExpenses')")
   public List<ExpenseResponse> getExpenses() {
     return expenseService.getExpenses();
   }
 
-  @DeleteMapping("/expenses")
+  @DeleteMapping("/api/expenses")
   @PreAuthorize("hasAuthority('APPROLE_deleteExpenses')")
   public void deleteExpenses() {
     expenseService.deleteAllExpenses();
   }
 
-  @PutMapping("/expenses/{id}/category")
+  @PutMapping("/api/expenses/{id}/category")
   @PreAuthorize("hasAuthority('APPROLE_createExpenses')")
   public ExpenseResponse updateCategory(@PathVariable Long id, @RequestBody ExpenseCategoryRequest request) {
     return expenseService.updateCategory(id, request.category());

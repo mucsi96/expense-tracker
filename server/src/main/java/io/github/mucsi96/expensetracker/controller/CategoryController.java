@@ -23,26 +23,26 @@ import lombok.RequiredArgsConstructor;
 public class CategoryController {
   private final CategoryService categoryService;
 
-  @GetMapping("/categories")
+  @GetMapping("/api/categories")
   @PreAuthorize("hasAuthority('APPROLE_readExpenses')")
   public List<CategoryResponse> getCategories() {
     return categoryService.getCategories();
   }
 
-  @PostMapping("/categories")
+  @PostMapping("/api/categories")
   @ResponseStatus(HttpStatus.CREATED)
   @PreAuthorize("hasAuthority('APPROLE_createExpenses')")
   public CategoryResponse createCategory(@RequestBody CategoryRequest request) {
     return categoryService.createCategory(request);
   }
 
-  @PutMapping("/categories/{id}")
+  @PutMapping("/api/categories/{id}")
   @PreAuthorize("hasAuthority('APPROLE_createExpenses')")
   public CategoryResponse updateCategory(@PathVariable Long id, @RequestBody CategoryRequest request) {
     return categoryService.updateCategory(id, request);
   }
 
-  @DeleteMapping("/categories/{id}")
+  @DeleteMapping("/api/categories/{id}")
   @PreAuthorize("hasAuthority('APPROLE_deleteExpenses')")
   public void deleteCategory(@PathVariable Long id) {
     categoryService.deleteCategory(id);

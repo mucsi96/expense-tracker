@@ -16,13 +16,13 @@ import lombok.RequiredArgsConstructor;
 public class SettingsController {
   private final SettingsService settingsService;
 
-  @GetMapping("/settings")
+  @GetMapping("/api/settings")
   @PreAuthorize("hasAuthority('APPROLE_readExpenses')")
   public SettingsResponse getSettings() {
     return settingsService.getSettings();
   }
 
-  @PutMapping("/settings")
+  @PutMapping("/api/settings")
   @PreAuthorize("hasAuthority('APPROLE_createExpenses')")
   public SettingsResponse updateSettings(@RequestBody SettingsRequest request) {
     return settingsService.updateSettings(request);
